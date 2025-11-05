@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Purchase {{ product.name }}</title>
+</head>
+<body>
+    <h2>Purchase: {{ product.name }} (₹{{ product.price }})</h2>
+    <form method="POST">
+        <label>Card Number:</label><br/>
+        <input type="text" name="card_number" maxlength="16" pattern="\d{16}" required 
+            placeholder="Enter 16-digit card number" /><br/><br/>
+            
+        <label>Name on Card:</label><br/>
+        <input type="text" name="name" required placeholder="Cardholder's name" /><br/><br/>
+        
+        <label>CVV:</label><br/>
+        <input type="password" name="cvv" maxlength="3" pattern="\d{3}" required 
+            placeholder="3-digit CVV" /><br/><br/>
+            
+        <label>Expiry Date (MM/YY):</label><br/>
+        <input type="text" name="expiry" pattern="(0[1-9]|1[0-2])\/\d{2}" required 
+                placeholder="MM/YY" /><br/><br/>
+        
+        <button type="submit">Pay ₹{{ product.price }}</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+</body>
+</html>

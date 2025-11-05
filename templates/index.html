@@ -1,0 +1,11 @@
+<!doctype html>
+<title>Products</title>
+<h2>Products</h2>
+{% for p in products %}
+    <div>
+        {{p.name}} - ₹{{p.price}}
+        <a href="{{ url_for('buy', prod_id=p.id) }}">Buy</a>
+        <a href="{{ url_for('qrpay', prod_id=p.id) }}">QR Pay</a>
+    </div>
+{% endfor %}
+<a href="{{ url_for('login')}}">Login</a> | <a href="{{ url_for('register')}}">Register</a>

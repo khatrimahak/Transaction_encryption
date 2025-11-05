@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>QR Payment for {{ product.name }}</title>
+</head>
+<body>
+    <h2>QR Payment for {{ product.name }} (₹{{ product.price }})</h2>
+    <p>Scan the QR code below to pay:</p>
+    <img src="{{ url_for('static', filename='qrcodes/' + product.id|string + '.png') }}" alt="QR Code" 
+        style="width:200px;height:200px;"/>
+
+    <form method="POST">
+        <button type="submit">I have scanned and paid</button>
+    </form>
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+</body>
+</html>

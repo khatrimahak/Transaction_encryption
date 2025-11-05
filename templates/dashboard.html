@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Secure Transactions</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; padding: 5px 10px; background: #007bff; color: white; border-radius: 3px; }
+        .nav a:hover { background: #0056b3; }
+        .transaction { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .verified { background: #d4edda; border-color: #c3e6cb; }
+        .pending { background: #fff3cd; border-color: #ffeaa7; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <h1>🛡️ Transaction Dashboard</h1>
+    <p>Welcome, <strong>{{ current_user.username }}</strong>!</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div style="padding: 10px; background: #d4edda; border: 1px solid #c3e6cb; color: #155724; margin: 10px 0; border-radius: 5px;">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <h2>Your Transactions</h2>
+    {% if transactions %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Amount</th>
+                    <th>Card (Last 4 digits)</th>
+                    <th>Cardholder Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for transaction in transactions %}
+                <tr class="{% if transaction.verified %}verified{% else %}pending{% endif %}">
+                    <td>#{{ transaction.id }}</td>
+                    <td>₹{{ transaction.amount }}</td>
+                    <td>
+                        {% set card_num = decrypt(transaction.encrypted_card) %}
+                        **** **** **** {{ card_num[-4:] if card_num else 'N/A' }}
+                    </td>
+                    <td>{{ decrypt(transaction.encrypted_name) if transaction.encrypted_name else 'N/A' }}</td>
+                    <td>
+                        {% if transaction.verified %}
+                            <span style="color: #28a745;">✅ Verified</span>
+                        {% else %}
+                            <span style="color: #ffc107;">⏳ Pending Verification</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No transactions yet. <a href="{{ url_for('index') }}">Start shopping!</a></p>
+    {% endif %}
+
+    <div style="margin-top: 30px; padding: 15px; background: #e9ecef; border-radius: 5px;">
+        <h3>🔐 Security Features</h3>
+        <ul>
+            <li>All payment details are encrypted using military-grade encryption</li>
+            <li>OTP verification for every transaction</li>
+            <li>QR code payment support</li>
+            <li>No payment details are stored in plain text</li>
+        </ul>
+    </div>
+</body>
+</html>
